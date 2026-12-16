@@ -32,13 +32,14 @@ try:
                 previous_year, previous_month
             )[1]
 
+            days = today.day - min(dob.day, days_in_previous_month)
             days += days_in_previous_month
 
         if months < 0:
             years -= 1
             months += 12
 
-# Calculating age
+        # Calculating age
         year_text = "year" if years == 1 else "years"
         month_text = "month" if months == 1 else "months"
         day_text = "day" if days == 1 else "days"
